@@ -138,7 +138,7 @@ def fit_goals(p1x2, p_over, line=2.5):
 
 def spec_mask(spec, shape):
     """Turn a bet spec like 'A_win&under:5.5' into a mask over (home goals, away goals).
-    Tokens (joined with &): H_win A_win draw | over:X under:X | btts:yes btts:no |
+    Tokens (joined with &): H_win A_win draw | H_dc A_dc (double chance: win or draw) | over:X under:X | btts:yes btts:no |
     H_by:N A_by:N (wins by N+) | H_over:X A_over:X (team goals)."""
     i, j = np.indices(shape)
     mask = np.ones(shape, bool)
@@ -147,6 +147,7 @@ def spec_mask(spec, shape):
         x = float(arg) if arg and arg not in ("yes", "no") else None
         m = {
             "H_win": i > j, "A_win": i < j, "draw": i == j,
+            "H_dc": i >= j, "A_dc": i <= j,  # double chance: win or draw
             "over": (i + j) > (x or 0), "under": (i + j) < (x or 0),
             "btts": ((i >= 1) & (j >= 1)) if arg == "yes" else ((i == 0) | (j == 0)),
             "H_by": (i - j) >= (x or 0), "A_by": (j - i) >= (x or 0),
