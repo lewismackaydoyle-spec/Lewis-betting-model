@@ -1,2 +1,3 @@
 source,posted_utc,sport,event_id,home,away,kickoff_utc,selection,family,spec,price,price_is_estimate,stake,post_fair_odds,close_fair_odds,close_checked_utc,home_goals,away_goals,result,profit,notes
 generator,2026-12-11T09:07+00:00,soccer_spain_la_liga,a0779dbc294bff027431b9ab20c1ef45,Málaga,Barcelona,2026-12-12T17:30:00Z,Barcelona win & Under 5.5,Win+goals,A_win&under:5.5,1.48,True,1,1.603,,,,,,,
+betr,2026-12-11T09:37+00:00,soccer_spain_la_liga,47bfe91f9fbf172b58a05ba2416f2f32,Elche CF,Sevilla,2026-12-11T20:00:00Z,Sevilla double chance & Over 1.5,Double chance+goals,A_dc&over:1.5,1.59,False,1.0,1.77,,,,,,,
