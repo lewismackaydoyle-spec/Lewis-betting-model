@@ -173,6 +173,8 @@ def candidates(home, away, mat, best_h2h):
         ("Win+goals", f"{fav} win & Under 6.5", f"{F}_win&under:6.5", True, None),
         ("Win+goals", f"{fav} win & Over 1.5", f"{F}_win&over:1.5", True, None),
         ("Win+goals", f"{fav} win & Over 2.5", f"{F}_win&over:2.5", True, None),
+        ("Double chance+goals", f"{fav} double chance & Over 1.5", f"{F}_dc&over:1.5", True, None),
+        ("Double chance+goals", f"{fav} double chance & Under 3.5", f"{F}_dc&under:3.5", True, None),
         ("Handicap", f"{fav} -1 (win by 2+)", f"{F}_by:2", False, None),
         ("Team total", f"{fav} over 1.5 goals", f"{F}_over:1.5", False, None),
         ("BTTS", "Both teams to score - Yes", "btts:yes", False, None),
@@ -199,6 +201,8 @@ def story(mat, p1x2):
         return "favourite", ["Win", "Win+goals", "Handicap", "Team total"]
     if min(lh, la) < 0.8:
         return "one side can't score", ["BTTS"]
+    if fav_p >= 0.45:  # slight favourite (e.g. Sevilla at Elche): back them not to lose
+        return "slight favourite", ["Double chance+goals", "BTTS", "BTTS+goals"]
     return "open game", ["BTTS", "BTTS+goals"]
 
 
@@ -225,6 +229,15 @@ def write_sheet(scored, now):
     return path
 
 
+def slate_end(now):
+    """Noon NZ time on the next morning after `now` (the end of betr's next slate)."""
+    local = now.astimezone(NZ)
+    noon = local.replace(hour=12, minute=0, second=0, microsecond=0)
+    if local.hour >= 6:  # evening/daytime run: the slate ends tomorrow at noon
+        noon += timedelta(days=1)
+    return noon.astimezone(timezone.utc)
+
+
 def main():
     comps = CHEAP if "--cheap" in sys.argv else list(COMPETITIONS)
     now = datetime.now(timezone.utc)
@@ -241,8 +254,9 @@ def main():
     if not games:
         print("No games found.")
         return
-    # next matchday: games starting 6-40 hours from now (betr posts the night before)
-    window = [g for g in games if timedelta(hours=6) <= kickoff(g) - now <= timedelta(hours=40)]
+    # next slate only: games from 1h from now until noon NZ time the next morning
+    # (betr posts in the NZ evening and picks from the overnight/morning games)
+    window = [g for g in games if now + timedelta(hours=1) <= kickoff(g) <= slate_end(now)]
     pool = window or sorted(games, key=lambda g: g["commence_time"])[:15]
 
     scored = []
