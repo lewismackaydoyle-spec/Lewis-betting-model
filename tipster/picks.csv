@@ -1,24 +1,24 @@
 posted_nzt,competition,match,market_family,selection,odds,stake_u,result,score,notes
-2026-11-15 22:25,UEFA Nations League,Spain v England,BTTS,Both teams to score - Yes,1.57,1-1.5,,,"waited for lineups; expected drift"
+2026-11-15 22:25,UEFA Nations League,Spain v England,BTTS,Both teams to score - Yes,1.57,1-1.5,,,waited for lineups; expected drift
 2026-11-16 22:35,UEFA Nations League,North Macedonia v Slovenia,BTTS,Both teams to score - No,1.62,1,,,
-2026-11-17 20:55,UEFA Nations League,Denmark v Norway,BTTS+goals,BTTS & Over 2.5,1.70,1.5,,,"later hedged Over 5.5"
+2026-11-17 20:55,UEFA Nations League,Denmark v Norway,BTTS+goals,BTTS & Over 2.5,1.7,1.5,,,later hedged Over 5.5
 2026-11-18 22:09,UEFA Women's Champions League,Hacken v Man City,Win+goals,Man City win & Under 5.5,1.62,1,,,
 2026-11-21 00:02,Bundesliga,Bayern Munich v FC Koln,Handicap+goals,Bayern -1 & Under 6.5,1.52,1,L,1-1,
-2026-11-22 00:20,Bundesliga,M'gladbach v Dortmund,Team total,Dortmund over 1.5 goals,1.50,1-1.5,L,0-1,"also suggested Dortmund ML + TT double @1.80"
-2026-11-22 23:29,La Liga,Barcelona v Villarreal,Handicap,Barcelona -1,1.50,1,L,3-2,"push if Asian -1"
+2026-11-22 00:20,Bundesliga,M'gladbach v Dortmund,Team total,Dortmund over 1.5 goals,1.5,1-1.5,L,0-1,also suggested Dortmund ML + TT double @1.80
+2026-11-22 23:29,La Liga,Barcelona v Villarreal,Handicap,Barcelona -1,1.5,1,L,3-2,push if Asian -1
 2026-11-23 22:36,Serie A,Monza v Fiorentina,BTTS,Both teams to score - Yes,1.55,1-1.5,L,3-0,
-2026-11-24 23:51,UEFA Champions League,Real Madrid v PSV,Win+goals,Real Madrid win & Under 5.5,1.70,1-1.5,,,"hedged Over 5.5 in-play"
-2026-11-26 00:03,UEFA Champions League,PSG v Roma,BTTS,Both teams to score - Yes,1.50,1-1.5,,,
-2026-11-26 23:42,UEFA Europa League,Viktoria Plzen v Benfica,Win+goals,Benfica win & Over 1.5,1.62,1-1.5,,,"price drifted to 1.80 before kickoff"
-2026-11-27 23:12,MLS,Columbus v Inter Miami,Team total,Columbus over 1.5 goals,1.70,1,,,"posted as 'skip today' table row"
+2026-11-24 23:51,UEFA Champions League,Real Madrid v PSV,Win+goals,Real Madrid win & Under 5.5,1.7,1-1.5,,,hedged Over 5.5 in-play
+2026-11-26 00:03,UEFA Champions League,PSG v Roma,BTTS,Both teams to score - Yes,1.5,1-1.5,,,
+2026-11-26 23:42,UEFA Europa League,Viktoria Plzen v Benfica,Win+goals,Benfica win & Over 1.5,1.62,1-1.5,,,price drifted to 1.80 before kickoff
+2026-11-27 23:12,MLS,Columbus v Inter Miami,Team total,Columbus over 1.5 goals,1.7,1,,,posted as 'skip today' table row
 2026-11-28 22:34,La Liga,Elche v Ath Madrid,Win+goals,Atletico win & Under 5.5,1.54,1.5-2,W,2-3,
 2026-11-29 23:19,La Liga,La Coruna v Barcelona,Win+goals,Barcelona win & Over 2.5,1.53,1-1.5,W,1-5,
-2026-11-30 23:36,Liga Portugal,Casa Pia v Sp Braga,Win,Braga win (side bet; night marked skip),1.45,1,L,1-1,"re-posted 01/12 08:45 as side bet @1.48 1u max; odds shifted"
-2026-12-01 23:38,DFB Pokal / Coppa Italia,Stuttgart v Dresden + Inter v Genoa,Win double,Stuttgart win + Inter win,1.54,1,,,"0.5u then 0.5u after lineups"
-2026-12-02 22:40,La Liga,Barcelona v Ath Madrid,BTTS,Both teams to score - Yes,1.53,1.5,W,2-1,"personally ran BTTS & Over 2.5"
-2026-12-03 23:41,Coppa Italia,Juventus v Sassuolo,Win+goals,Juventus win & Over 1.5,1.73,1,,,"marked optional; safer alt Juve win & Under 5.5 @1.48"
+2026-11-30 23:36,Liga Portugal,Casa Pia v Sp Braga,Win,Braga win (side bet; night marked skip),1.45,1,L,1-1,re-posted 01/12 08:45 as side bet @1.48 1u max; odds shifted
+2026-12-01 23:38,DFB Pokal / Coppa Italia,Stuttgart v Dresden + Inter v Genoa,Win double,Stuttgart win + Inter win,1.54,1,,,0.5u then 0.5u after lineups
+2026-12-02 22:40,La Liga,Barcelona v Ath Madrid,BTTS,Both teams to score - Yes,1.53,1.5,W,2-1,personally ran BTTS & Over 2.5
+2026-12-03 23:41,Coppa Italia,Juventus v Sassuolo,Win+goals,Juventus win & Over 1.5,1.73,1,,,marked optional; safer alt Juve win & Under 5.5 @1.48
 2026-12-04 23:13,Ligue 1,Toulouse v Paris SG,Win+goals,PSG win & Under 6.5,1.52,1-1.5,W,0-2,
-2026-12-05 21:59,La Liga,Barcelona v Celta,Handicap,Barcelona -1,1.50,1-1.5,W,4-1,
-2026-12-06 22:07,La Liga,Ath Bilbao v Real Madrid,Win,Real Madrid win,1.60,1-1.5,L,1-1,"called it 'our banker'"
-2026-12-08 18:30,UEFA Champions League,Barcelona v Man City,BTTS+team total,BTTS & Barcelona over 1.5,1.64,1.5,,,
-2026-12-09 23:18,UEFA Champions League,Arsenal v Real Madrid,BTTS,Both teams to score - Yes,1.57,1,,,
+2026-12-05 21:59,La Liga,Barcelona v Celta,Handicap,Barcelona -1,1.5,1-1.5,W,4-1,
+2026-12-06 22:07,La Liga,Ath Bilbao v Real Madrid,Win,Real Madrid win,1.6,1-1.5,L,1-1,called it 'our banker'
+2026-12-08 18:30,UEFA Champions League,Barcelona v Man City,BTTS+team total,BTTS & Barcelona over 1.5,1.64,1.5,W,2-1,
+2026-12-09 23:18,UEFA Champions League,Arsenal v Real Madrid,BTTS,Both teams to score - Yes,1.57,1,W,2-4,
