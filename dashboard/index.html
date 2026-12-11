@@ -1,0 +1,272 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.ou { display: flex; flex-direction: column; gap: var(--cds-gap-xl); }
+.ou h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+.ou h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.ou .lede { margin: var(--cds-gap-sm) 0 0; max-width: 62em; }
+.ou .muted { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0 0 var(--cds-gap-sm); max-width: 62em; }
+.ou .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--cds-gap-md); }
+.ou .tile { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
+.ou .tile .lbl { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.ou .tile .big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin-top: var(--cds-gap-xs); }
+.ou .tile .sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: var(--cds-gap-xs); }
+.ou .good { color: var(--color-ok); } .ou .bad { color: var(--color-bad); }
+.ou .tablewrap { overflow-x: auto; }
+.ou table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.ou th, .ou td { text-align: left; padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+.ou th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+.ou td.num, .ou th.num { text-align: right; }
+.ou tr.pick td { background: color-mix(in srgb, var(--color-warn) 12%, transparent); }
+.ou .chart { position: relative; min-height: 300px; }
+.ou .chart.small { min-height: 180px; }
+.ou .chart text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+.ou .tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); white-space: nowrap; }
+.ou .legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); margin-bottom: var(--cds-gap-sm); }
+.ou .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; background: var(--sw); }
+.ou .empty { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); padding: var(--cds-pad-md) 0; }
+.ou details summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+.ou details p, .ou details li { max-width: 62em; }
+</style>
+
+<div class="ou">
+  <header id="top">
+    <h1>Over/Under 2.5 Goals Model</h1>
+    <p class="lede">Tested on past matches, betting the model's picks lost <b data-draw="lede-model" data-source="strategies" data-field="roi_pct" data-where="strategy=Model picks, average odds" class="dash-skeleton">—</b>% per bet at average odds. The only approach that made money was line shopping against Pinnacle (<b data-draw="lede-shop" data-source="strategies" data-field="roi_pct" data-where="strategy=Line shopping vs Pinnacle" class="dash-skeleton">—</b>% per bet). Treat the picks below as an experiment, not advice.</p>
+  </header>
+
+  <section id="tiles" class="tiles">
+    <div class="tile" id="tile-model">
+      <div class="lbl">Model picks, average odds</div>
+      <div class="big"><span data-draw="t-roi-avg" data-source="strategies" data-field="roi_pct" data-where="strategy=Model picks, average odds" class="dash-skeleton">—</span>%</div>
+      <div class="sub">Return per bet over <span data-draw="t-bets-avg" data-source="strategies" data-field="bets" data-where="strategy=Model picks, average odds">—</span> bets, July 2021 to now</div>
+    </div>
+    <div class="tile" id="tile-best">
+      <div class="lbl">Model picks, best odds</div>
+      <div class="big"><span data-draw="t-roi-max" data-source="strategies" data-field="roi_pct" data-where="strategy=Model picks, best odds" class="dash-skeleton">—</span>%</div>
+      <div class="sub">Return per bet over <span data-draw="t-bets-max" data-source="strategies" data-field="bets" data-where="strategy=Model picks, best odds">—</span> bets, July 2021 to now</div>
+    </div>
+    <div class="tile" id="tile-shop">
+      <div class="lbl">Line shopping vs Pinnacle</div>
+      <div class="big"><span data-draw="t-roi-shop" data-source="strategies" data-field="roi_pct" data-where="strategy=Line shopping vs Pinnacle" class="dash-skeleton">—</span>%</div>
+      <div class="sub">Return per bet over <span data-draw="t-bets-shop" data-source="strategies" data-field="bets" data-where="strategy=Line shopping vs Pinnacle">—</span> bets. Pinnacle prices stop in 2025, so this can't run on the free data now.</div>
+    </div>
+  </section>
+
+  <section id="upcoming">
+    <h2>Upcoming matches</h2>
+    <p class="muted">Model and market chances of 3 or more goals. "Model pick" means the model sees a 5%+ edge at the best available odds. That rule lost money in testing. Kickoff times are UK time.</p>
+    <div class="tablewrap">
+      <table data-source="upcoming" data-row-key="match">
+        <thead><tr>
+          <th data-field="kickoff">Kickoff</th>
+          <th data-field="league">League</th>
+          <th data-field="match">Match</th>
+          <th data-field="expected_goals" class="num">Exp. goals</th>
+          <th data-field="model_p_over" class="num">Model P(over)</th>
+          <th data-field="market_p_over" class="num">Market P(over)</th>
+          <th data-field="best_over_odds" class="num">Best over</th>
+          <th data-field="best_under_odds" class="num">Best under</th>
+          <th data-field="model_side">Model side</th>
+          <th data-field="model_edge" class="num">Model edge</th>
+          <th data-field="flag">Flag</th>
+        </tr></thead>
+        <tbody data-draw="upcoming-rows"></tbody>
+      </table>
+    </div>
+    <p class="empty" data-draw="upcoming-empty" hidden></p>
+  </section>
+
+  <section id="curve">
+    <h2>Profit over time in the back-test</h2>
+    <p class="muted">Cumulative profit in units, staking 1 unit per bet, refitting weekly on past matches only.</p>
+    <div class="legend">
+      <span style="--sw: var(--dash-c0)">Model picks, average odds</span>
+      <span style="--sw: var(--dash-c1)">Model picks, best odds</span>
+      <span style="--sw: var(--dash-c2)">Line shopping vs Pinnacle</span>
+    </div>
+    <div class="chart" data-draw="curve-chart" data-source="profit_curve"></div>
+  </section>
+
+  <section id="strategies">
+    <h2>Strategy results</h2>
+    <div class="tablewrap">
+      <table data-source="strategies" data-row-key="strategy">
+        <thead><tr>
+          <th data-field="strategy">Strategy</th>
+          <th data-field="bets" class="num">Bets</th>
+          <th data-field="profit_units" class="num">Profit (units)</th>
+          <th data-field="roi_pct" class="num">Return per bet %</th>
+          <th data-field="hit_rate_pct" class="num">Won %</th>
+        </tr></thead>
+        <tbody data-draw="strategy-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="accuracy">
+    <h2>How well each forecast predicts over/under</h2>
+    <p class="muted">Log loss on the same matches. Lower is better; a 50/50 guess scores 0.693. The bookmakers predict better than the model.</p>
+    <div class="chart small" data-draw="acc-chart" data-source="accuracy"></div>
+  </section>
+
+  <details id="method">
+    <summary>How the model works</summary>
+    <ul>
+      <li>Each team gets an attack and a defence rating, fitted over the last 3 seasons, with recent matches counting more.</li>
+      <li>Ratings use a blend: 30% real goals, 70% shots on target converted to goals. Shots are less noisy than goals and improved accuracy in testing.</li>
+      <li>Each country's top two divisions are fitted together, so promoted teams already have a rating.</li>
+      <li>Expected goals for each side give a probability for every scoreline. The chance of 3+ goals is the sum of those scorelines.</li>
+      <li>Data: football-data.co.uk, top two divisions of England, Spain, Germany, Italy and France, 2019/20 to now.</li>
+      <li>Market probability is the bookmakers' average price with their margin removed.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+(function () {
+  const C = window.dash.colors;
+  const root = document.querySelector('.ou');
+  if (root) C.forEach((c, i) => root.style.setProperty('--dash-c' + i, c));
+
+  const fmt1 = d3.format('.1f'), fmtP = d3.format('.0%'), fmtE = d3.format('+.1%'), fmtO = d3.format('.2f'), fmtI = d3.format(',');
+  function stratVal(name, field) {
+    const s = dash.data('strategies');
+    if (s.status !== 'ok') return null;
+    const r = s.data.find((x) => x.strategy === name);
+    return r ? r[field] : null;
+  }
+  function numDraw(drawName, name, field, f, colour) {
+    dash.draw(drawName, (el) => {
+      const v = stratVal(name, field);
+      const st = dash.data('strategies').status;
+      if (st !== 'loading') el.classList.remove('dash-skeleton');
+      if (v == null) { el.textContent = '—'; return; }
+      const n = +v;
+      el.textContent = f(n);
+      if (colour) { el.classList.toggle('good', n > 0); el.classList.toggle('bad', n < 0); }
+    });
+  }
+  const signed = (n) => (n > 0 ? '+' : '') + fmt1(n);
+  numDraw('lede-model', 'Model picks, average odds', 'roi_pct', (n) => fmt1(Math.abs(n)), false);
+  numDraw('lede-shop', 'Line shopping vs Pinnacle', 'roi_pct', signed, false);
+  numDraw('t-roi-avg', 'Model picks, average odds', 'roi_pct', signed, true);
+  numDraw('t-roi-max', 'Model picks, best odds', 'roi_pct', signed, true);
+  numDraw('t-roi-shop', 'Line shopping vs Pinnacle', 'roi_pct', signed, true);
+  numDraw('t-bets-avg', 'Model picks, average odds', 'bets', fmtI, false);
+  numDraw('t-bets-max', 'Model picks, best odds', 'bets', fmtI, false);
+  numDraw('t-bets-shop', 'Line shopping vs Pinnacle', 'bets', fmtI, false);
+
+  dash.draw('upcoming-rows', (tb) => {
+    const u = dash.data('upcoming');
+    tb.replaceChildren();
+    if (u.status !== 'ok') return;
+    u.data.forEach((r) => {
+      const tr = document.createElement('tr');
+      if (r.flag) tr.className = 'pick';
+      const cells = [
+        [r.kickoff], [r.league], [r.match],
+        [fmtO(+r.expected_goals), 'num'], [fmtP(+r.model_p_over), 'num'], [fmtP(+r.market_p_over), 'num'],
+        [fmtO(+r.best_over_odds), 'num'], [fmtO(+r.best_under_odds), 'num'],
+        [r.model_side], [fmtE(+r.model_edge), 'num'], [r.flag || ''],
+      ];
+      cells.forEach(([t, cls]) => { const td = document.createElement('td'); td.textContent = t; if (cls) td.className = cls; tr.appendChild(td); });
+      tb.appendChild(tr);
+    });
+  });
+  dash.onData(() => {
+    const u = dash.data('upcoming');
+    document.querySelectorAll('[data-draw="upcoming-empty"]').forEach((el) => {
+      el.hidden = !(u.status === 'error' || (u.status === 'ok' && u.data.length === 0));
+    });
+  });
+  dash.draw('upcoming-empty', (el) => {
+    const u = dash.data('upcoming');
+    el.textContent = u.status === 'error' ? 'Upcoming matches failed to load.' : 'No upcoming matches in the fixture list yet. Weekend fixtures usually appear on Thursday or Friday: run predict.py again then.';
+  });
+
+  dash.draw('strategy-rows', (tb) => {
+    const s = dash.data('strategies');
+    tb.replaceChildren();
+    if (s.status !== 'ok') return;
+    s.data.forEach((r) => {
+      const tr = document.createElement('tr');
+      [[r.strategy], [fmtI(+r.bets), 'num'], [signed(+r.profit_units), 'num ' + (+r.profit_units >= 0 ? 'good' : 'bad')],
+       [signed(+r.roi_pct), 'num ' + (+r.roi_pct >= 0 ? 'good' : 'bad')], [fmt1(+r.hit_rate_pct), 'num']].forEach(([t, cls]) => {
+        const td = document.createElement('td'); td.textContent = t; if (cls) td.className = cls; tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+  });
+
+  const NAMES = ['Model picks, average odds', 'Model picks, best odds', 'Line shopping vs Pinnacle'];
+
+  dash.draw('curve-chart', (el) => {
+    const p = dash.data('profit_curve');
+    el.replaceChildren();
+    if (p.status === 'error') { el.textContent = 'The profit chart failed to load.'; return; }
+    if (p.status !== 'ok') return;
+    const parse = d3.utcParse('%Y-%m-%d');
+    const series = NAMES.map((n, i) => ({ n, c: C[i % C.length], pts: p.data.filter((r) => r.strategy === n).map((r) => ({ d: parse(r.week), v: +r.cum_profit })) }));
+    const all = series.flatMap((s) => s.pts);
+    if (!all.length) return;
+    const W = el.clientWidth || 600, H = 300, m = { t: 10, r: 12, b: 26, l: 44 };
+    const x = d3.scaleUtc().domain(d3.extent(all, (d) => d.d)).range([m.l, W - m.r]);
+    const y = d3.scaleLinear().domain(d3.extent([0, ...all.map((d) => d.v)])).nice().range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+      .attr('aria-label', 'Cumulative profit in units for each strategy, July 2021 to now');
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(W / 110))).tickSizeOuter(0))
+      .call((g) => g.selectAll('line,path').style('stroke', 'var(--cds-chart-axis)'));
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6).tickSize(-(W - m.l - m.r)))
+      .call((g) => { g.select('.domain').remove(); g.selectAll('line').style('stroke', 'var(--cds-chart-grid)'); });
+    svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0)).style('stroke', 'var(--cds-chart-reference)');
+    const line = d3.line().x((d) => x(d.d)).y((d) => y(d.v));
+    series.forEach((s) => svg.append('path').datum(s.pts).attr('d', line).style('fill', 'none').style('stroke', s.c).style('stroke-width', 2));
+    const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; el.appendChild(tip);
+    const rule = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-reference)').style('display', 'none');
+    const fmtD = d3.utcFormat('%d %b %Y');
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).style('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const [mx] = d3.pointer(ev);
+        const d = x.invert(mx);
+        rule.style('display', null).attr('x1', mx).attr('x2', mx);
+        tip.replaceChildren();
+        const h = document.createElement('div'); h.textContent = fmtD(d); tip.appendChild(h);
+        series.forEach((s) => {
+          const i = d3.bisector((p) => p.d).right(s.pts, d) - 1;
+          if (i < 0) return;
+          const row = document.createElement('div'); row.style.color = s.c;
+          row.textContent = `${s.n}: ${signed(s.pts[i].v)} units`; tip.appendChild(row);
+        });
+        tip.hidden = false;
+        const tw = tip.offsetWidth;
+        tip.style.left = Math.min(Math.max(0, mx + 12), W - tw) + 'px';
+        tip.style.top = m.t + 'px';
+      })
+      .on('pointerleave', () => { tip.hidden = true; rule.style('display', 'none'); });
+  });
+
+  dash.draw('acc-chart', (el) => {
+    const a = dash.data('accuracy');
+    el.replaceChildren();
+    if (a.status === 'error') { el.textContent = 'The accuracy chart failed to load.'; return; }
+    if (a.status !== 'ok' || !a.data.length) return;
+    const rows = a.data.map((r) => ({ m: r.method, v: +r.log_loss }));
+    const W = el.clientWidth || 600, bh = 30, H = rows.length * bh + 10;
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+      .attr('aria-label', 'Log loss of each forecast; lower is better');
+    const labels = svg.append('g');
+    rows.forEach((r, i) => labels.append('text').attr('x', 0).attr('y', i * bh + 20).text(r.m));
+    let lw = 0; labels.selectAll('text').each(function () { lw = Math.max(lw, this.getComputedTextLength()); });
+    const l = Math.min(lw + 12, W * 0.5), right = 56;
+    const lo = d3.min(rows, (r) => r.v) - 0.005;
+    const x = d3.scaleLinear().domain([lo, d3.max(rows, (r) => r.v)]).range([l + 4, W - right]);
+    rows.forEach((r, i) => {
+      svg.append('line').attr('x1', l + 4).attr('x2', W - right).attr('y1', i * bh + 15).attr('y2', i * bh + 15).style('stroke', 'var(--cds-chart-grid)');
+      svg.append('circle').attr('cx', x(r.v)).attr('cy', i * bh + 15).attr('r', 6)
+        .style('fill', r.m === 'This model' ? C[0] : 'var(--cds-chart-muted)');
+      svg.append('text').attr('x', x(r.v) + 10).attr('y', i * bh + 20).text(d3.format('.4f')(r.v));
+    });
+  });
+})();
+</script>

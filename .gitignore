@@ -1,0 +1,8 @@
+# downloaded data (re-download with predict.py)
+data/
+output/backtest_predictions.csv
+__pycache__/
+*.pyc
+# never commit API keys
+*.key
+.env
