@@ -1,10 +1,20 @@
 # Tracking report
 
-Updated Fri 11 Dec 2026 22:08 NZ time
+Updated Sun 13 Dec 2026 01:20 NZ time
 
 ## 1. Does the generator pick what betr picks?
 
-No nights with both picks logged yet.
+Nights with both picks: **1**
+
+| Agreement | Nights |
+|---|---|
+| Same match | 0 of 1 |
+| Same type of bet | 0 of 1 |
+| Exactly the same bet | 0 of 1 |
+
+| Night | betr | Generator |
+|---|---|---|
+| Fri 11 Dec | Elche CF v Sevilla: Sevilla double chance & Over 1.5 @ 1.59 | Málaga v Barcelona: Barcelona win & Under 5.5 @ 1.48 |
 
 ## 2. Do the picks beat the price before kickoff?
 
@@ -14,6 +24,7 @@ Price edge = price taken ÷ fair odds just before kickoff − 1. Positive on ave
 |---|---|---|---|---|
 | betr | 0 | – | – | – |
 | generator | 0 | – | – | – |
+| value | 0 | – | – | – |
 
 ## 3. Results
 
@@ -21,5 +32,6 @@ Price edge = price taken ÷ fair odds just before kickoff − 1. Positive on ave
 |---|---|---|---|---|
 | betr | 0 | 0 | +0.00 | +0.0% |
 | generator | 0 | 0 | +0.00 | +0.0% |
+| value | 0 | 0 | +0.00 | +0.0% |
 
-Pending (not settled): 1
+Pending (not settled): 5

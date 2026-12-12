@@ -298,6 +298,10 @@ def main():
     if not games:
         print("No games found.")
         return
+    # keep the raw odds so value.py can reuse them without spending more credits
+    cache = os.path.join(HERE, "..", "data", "odds_latest.json")
+    os.makedirs(os.path.dirname(cache), exist_ok=True)
+    json.dump({"fetched_utc": now.isoformat(), "games": games}, open(cache, "w"))
     # next slate only: games from 1h from now until noon NZ time the next morning
     # (betr posts in the NZ evening and picks from the overnight/morning games)
     window = [g for g in games if now + timedelta(hours=1) <= kickoff(g) <= slate_end(now)]

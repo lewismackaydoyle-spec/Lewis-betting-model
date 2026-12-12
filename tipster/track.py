@@ -176,7 +176,7 @@ def report(_):
             "negative means the market disagreed.", "",
             "| Source | Picks with a pre-kickoff price | Average price edge | Beat fair price | Fair odds shortened after posting |",
             "|---|---|---|---|---|"]
-    for src in ("betr", "generator"):
+    for src in ("betr", "generator", "value"):
         rs = [r for r in rows if r["source"] == src and r["close_fair_odds"]]
         if not rs:
             out.append(f"| {src} | 0 | – | – | – |")
@@ -188,7 +188,7 @@ def report(_):
                    f"| {short} of {len(moved)} |")
     out += ["", "## 3. Results", "", "| Source | Settled | Won | Profit (units) | Return per unit staked |",
             "|---|---|---|---|---|"]
-    for src in ("betr", "generator"):
+    for src in ("betr", "generator", "value"):
         rs = [r for r in rows if r["source"] == src and r["result"]]
         stake = sum(float(r["stake"] or 1) for r in rs)
         prof = sum(float(r["profit"]) for r in rs)

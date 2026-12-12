@@ -26,7 +26,7 @@ project folder as wherever this repo is checked out:
 
 | Name | Schedule | What it runs |
 |---|---|---|
-| betr copy: nightly pick + fair-odds sheet | `CRON_TZ=Pacific/Auckland 41 20 * * *` | `python3 tipster/generator.py --cheap`; reply with the pick, fair odds and credits left; remind the user to send betr's post |
+| betr copy: nightly pick + fair-odds sheet | `CRON_TZ=Pacific/Auckland 41 20 * * *` | `python3 tipster/generator.py --cheap && python3 tipster/value.py`; reply with the pick, the tips table, value bets and credits left; remind the user to send betr's post; push the sheet and tracked.csv |
 | betr copy: pre-kickoff odds | `CRON_TZ=Pacific/Auckland 47 23,3,6 * * *` | `python3 tipster/track.py close`; one line if nothing is due |
 | betr copy: settle results + report | `CRON_TZ=Pacific/Auckland 13 13 */2 * *` | `python3 tipster/track.py settle && python3 tipster/track.py report`; summarise; then commit and push changes under `tipster/` to `main` (the user asked for this automatic backup) |
 
@@ -48,7 +48,8 @@ The user sends screenshots of betr's posts from Discord. Log each one before kic
 ## Where things are
 
 - `tipster/how-betr-picks.md`: how betr builds a pick (reverse-engineered from 23 posts)
-- `tipster/generator.py`: the copy of that process, plus `fair_odds_latest.md` (only bet if Betcha beats the fair odds)
+- `tipster/generator.py`: the copy of that process, plus `fair_odds_latest.md` (only bet if Betcha beats the fair odds) with a betr-style tips table (honest chance, value, confidence, stake)
+- `tipster/value.py`: logs up to 3 bets a night whose best price beats Pinnacle's fair odds by 2%+ (source `value`), reusing the generator's cached odds in `data/odds_latest.json`
 - `tipster/tracked.csv`, `tipster/report.md`: picks from both sources, prices before kickoff, results
 - `tipster/picks.csv`: betr's first 23 picks, 15 Nov – 9 Dec 2026
 - `model.py`, `backtest.py`, `evaluate.py`, `predict.py`: the earlier over/under model (it didn't beat the bookmakers)
