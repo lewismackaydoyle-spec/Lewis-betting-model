@@ -210,11 +210,55 @@ def kickoff(g):
     return datetime.fromisoformat(g["commence_time"].replace("Z", "+00:00"))
 
 
-def write_sheet(scored, now):
+def confidence(value):
+    """1-10 score from expected return per bet: 0% = 5, each +2% adds a point."""
+    return int(min(10, max(1, round(5 + value * 50))))
+
+
+def stake_for(conf):
+    return "1u" if conf >= 7 else "0.5u" if conf == 6 else "skip"
+
+
+def tips_table(scored, rows=5):
+    """betr-style tips table: one bet per match, with an honest chance from the market."""
+    out = []
+    for profile, g, mp, mat, lh, la in scored[:rows]:
+        kind, families = story(mat, mp["p1x2"])
+        _, cands = candidates(g["home_team"], g["away_team"], mat, mp["best_h2h"])
+        band = [c for c in cands if LOW <= c["price"] <= HIGH]
+        pool = [c for c in band if c["family"] in families] or band
+        if not pool:
+            continue
+        c = min(pool, key=lambda c: abs(c["price"] - 1.55))
+        value = c["p"] * c["price"] - 1
+        conf = confidence(value)
+        out.append({"match": f"{g['home_team']} v {g['away_team']}",
+                    "time": f"{kickoff(g).astimezone(NZ):%a %H:%M}", "bet": c["selection"],
+                    "odds": c["price"], "est": c["price_is_estimate"], "chance": c["p"],
+                    "fair": c["fair"], "value": value, "conf": conf, "stake": stake_for(conf)})
+    return out
+
+
+def table_lines(tips):
+    lines = ["| Match | Time (NZ) | Bet | Odds | Chance | Fair odds | Value | Confidence | Stake |",
+             "|---|---|---|---|---|---|---|---|---|"]
+    for t in tips:
+        odds = f"{t['odds']:.2f}{'*' if t['est'] else ''}"
+        lines.append(f"| {t['match']} | {t['time']} | {t['bet']} | {odds} | {t['chance']:.0%} | "
+                     f"{t['fair']:.2f} | {t['value']:+.1%} | {t['conf']}/10 | {t['stake']} |")
+    lines += ["", "\\* estimated bookmaker price (combo bets aren't in the odds feed). "
+              "Confidence comes from value: 5/10 = fair price, each +2% value adds a point. "
+              "Bet only if Betcha pays more than the fair odds.", ""]
+    return lines
+
+
+def write_sheet(scored, now, tips=None):
     path = os.path.join(HERE, "fair_odds_latest.md")
     lines = [f"# Fair odds sheet ({now.astimezone(NZ):%a %d %b %Y, %H:%M} NZ time)", "",
              "Fair odds come from Pinnacle's prices (or the median bookmaker when Pinnacle has none).",
              "**Only bet if Betcha pays more than the fair odds.** At or below fair, the bet loses money over time.", ""]
+    if tips:
+        lines += ["## Tonight's tips table", ""] + table_lines(tips)
     for profile, g, mp, mat, lh, la in scored[:SHEET_MATCHES]:
         _, cands = candidates(g["home_team"], g["away_team"], mat, mp["best_h2h"])
         ko = kickoff(g).astimezone(NZ)
@@ -302,7 +346,12 @@ def main():
         })
         print("  Logged to tracked.csv")
 
-    print(f"\nFair-odds sheet written: {write_sheet(scored, now)}")
+    tips = tips_table(scored)
+    print("\nTips table (betr's format, honest chances):")
+    for t in tips:
+        print(f"  {t['match']:34s} {t['time']:9s} {t['bet']:36s} {t['odds']:.2f}{'*' if t['est'] else ' '} "
+              f"{t['chance']:4.0%}  fair {t['fair']:.2f}  {t['value']:+.1%}  {t['conf']}/10  {t['stake']}")
+    print(f"\nFair-odds sheet written: {write_sheet(scored, now, tips)}")
 
 
 if __name__ == "__main__":
