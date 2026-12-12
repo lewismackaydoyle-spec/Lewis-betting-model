@@ -12,7 +12,7 @@ was tested.
 | Back-tester with costs, stops, risk limits | Done, tested (`test_engine.py`) |
 | 4 strategies | Done, **not yet tested on real NQ data** |
 | Automated bot, paper broker, kill switch, logs | Done |
-| Historical NQ data | **Needed**: see below |
+| Historical NQ data | Downloader ready (`fetch_databento.py`); needs the Databento key |
 | Real broker connection | Not started (`BrokerAdapter` in `live.py`) |
 | Always-on server | Not started |
 
@@ -25,6 +25,17 @@ was tested.
     python3 live.py --replay data/nq_1min.csv    # bot loop against the paper broker
 
 To stop a running bot at once: `touch KILL` in this folder. It flattens and exits.
+
+## Data
+
+`fetch_databento.py` downloads 1-minute bars of the continuous front-month contract
+from Databento (dataset GLBX.MDP3) into `data/` and won't spend more than `--max-cost`.
+The API key goes in the cloud environment's network secrets for `hist.databento.com`
+(basic auth, key as the username), or in `DATABENTO_API_KEY`.
+
+    python3 fetch_databento.py --cost                 # price check, free
+    python3 fetch_databento.py --start 2019-01-01     # download
+    python3 backtest.py --csv data/nq_1min.csv --tz UTC
 
 ## Strategies (`strategies.py`)
 
