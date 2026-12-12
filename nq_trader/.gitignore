@@ -1,0 +1,5 @@
+logs/
+output/
+data/
+KILL
+__pycache__/
