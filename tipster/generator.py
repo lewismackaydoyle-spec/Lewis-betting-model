@@ -30,27 +30,29 @@ API = "https://api.the-odds-api.com/v4"
 HERE = os.path.dirname(os.path.abspath(__file__))
 NZ = ZoneInfo("Pacific/Auckland")
 
-# competition -> how often betr picks from it (higher = preferred)
+# competition -> how often betr picks from it (higher = preferred). Every active football
+# competition is scanned for free each night; odds are only bought for those with games in the slate.
 COMPETITIONS = {
-    "soccer_uefa_champs_league": 3.0,
-    "soccer_spain_la_liga": 3.0,
-    "soccer_uefa_nations_league": 2.5,
-    "soccer_germany_bundesliga": 2.0,
-    "soccer_uefa_europa_league": 1.5,
-    "soccer_italy_serie_a": 1.5,
-    "soccer_france_ligue_one": 1.5,
-    "soccer_italy_coppa_italia": 1.0,
-    "soccer_portugal_primeira_liga": 1.0,
-    "soccer_epl": 1.0,
+    "soccer_uefa_champs_league": 3.0, "soccer_spain_la_liga": 3.0, "soccer_uefa_nations_league": 2.5,
+    "soccer_italy_serie_a": 2.0, "soccer_germany_bundesliga": 2.0, "soccer_portugal_primeira_liga": 2.0,
+    "soccer_epl": 2.0, "soccer_uefa_champs_league_women": 2.0, "soccer_france_ligue_one": 1.5,
+    "soccer_uefa_europa_league": 1.5, "soccer_italy_coppa_italia": 1.5, "soccer_germany_dfb_pokal": 1.5,
+    "soccer_england_efl_cup": 1.5, "soccer_spain_copa_del_rey": 1.5, "soccer_fa_cup": 1.5,
+    "soccer_france_coupe_de_france": 1.0, "soccer_uefa_europa_conference_league": 1.0,
+    "soccer_netherlands_eredivisie": 1.0, "soccer_usa_mls": 1.0, "soccer_germany_bundesliga_women": 1.0,
+    "soccer_efl_champ": 0.5, "soccer_turkey_super_league": 0.5, "soccer_belgium_first_div": 0.5,
+    "soccer_spl": 0.5, "soccer_australia_aleague": 0.5,
 }
 CHEAP = ["soccer_uefa_champs_league", "soccer_spain_la_liga", "soccer_germany_bundesliga",
          "soccer_italy_serie_a", "soccer_france_ligue_one"]
 
-# teams betr keeps coming back to (name fragments, as the API spells them)
+# teams betr keeps coming back to (name fragments, accents ignored; matched on whole team name)
 BIG_CLUBS = {"Barcelona": 3, "Real Madrid": 3, "Paris Saint Germain": 2, "Bayern": 2,
-             "Atletico Madrid": 2, "Manchester City": 2, "Arsenal": 2, "Inter": 1.5,
-             "Juventus": 1.5, "Benfica": 1.5, "Dortmund": 1.5, "Liverpool": 1.5,
-             "Napoli": 1, "Milan": 1, "Porto": 1, "Sporting": 1, "Leverkusen": 1}
+             "Atletico Madrid": 2, "Manchester City": 2, "Arsenal": 2, "Inter Milan": 2,
+             "Benfica": 2, "Juventus": 1.5, "Dortmund": 1.5, "Liverpool": 1.5,
+             "Napoli": 1, "AC Milan": 1, "Porto": 1, "Sporting": 1, "Leverkusen": 1,
+             "Chelsea": 1, "Tottenham": 1, "Manchester United": 1, "Ajax": 1, "PSV": 1,
+             "Inter Miami": 1, "Celtic": 0.5, "Galatasaray": 0.5, "Fenerbahce": 0.5}
 
 LOW, HIGH = 1.45, 1.73          # betr's price band
 COMBO_MARGIN = 1.08             # assumed bookmaker margin on bet-builder combos
@@ -76,8 +78,14 @@ def devig(prices):
     return [x / sum(inv) for x in inv]
 
 
+def _plain(text):
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c)).lower()
+
+
 def fame(name):
-    return max([w for k, w in BIG_CLUBS.items() if k.lower() in name.lower()], default=0)
+    n = _plain(name)
+    return max([w for k, w in BIG_CLUBS.items() if _plain(k) in n], default=0)
 
 
 def market_probs(game):
@@ -283,8 +291,25 @@ def slate_end(now):
 
 
 def main():
-    comps = CHEAP if "--cheap" in sys.argv else list(COMPETITIONS)
     now = datetime.now(timezone.utc)
+    end = slate_end(now)
+    if "--cheap" in sys.argv:
+        comps = CHEAP
+    else:  # every active competition we know that has a game in the slate (the events list is free)
+        active = {x["key"] for x in get("/sports")[0]}
+        comps = []
+        for comp in COMPETITIONS:
+            if comp not in active:
+                continue
+            try:
+                evs, _ = get(f"/sports/{comp}/events")
+            except Exception:
+                continue
+            if any(now + timedelta(hours=1) <= kickoff(e) <= end for e in evs):
+                comps.append(comp)
+        if not comps:  # nothing in the slate: look at the main leagues' next games instead
+            comps = CHEAP
+    print(f"Competitions with games in the slate: {', '.join(c.replace('soccer_', '') for c in comps)}")
     games, left = [], None
     for comp in comps:
         try:
@@ -328,6 +353,11 @@ def main():
     fav, cands = candidates(g["home_team"], g["away_team"], mat, mp["best_h2h"])
     in_band = [c for c in cands if c["family"] in families and LOW <= c["price"] <= HIGH]
     pick = min(in_band, key=lambda c: abs(c["price"] - 1.55)) if in_band else None
+    # betr's favourite bet lately: a big club to win & Under 5.5 goals
+    if kind == "favourite" and fame(fav) >= 1.5:
+        w55 = [c for c in in_band if c["spec"].endswith("_win&under:5.5")]
+        if w55:
+            pick = w55[0]
     print(f"\nPick of the night: {g['home_team']} v {g['away_team']}")
     print(f"  Story: {kind}.  Expected goals {lh:.2f} - {la:.2f} (from {mp['source']} odds)")
     if pick:
