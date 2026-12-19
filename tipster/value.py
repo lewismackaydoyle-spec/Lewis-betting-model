@@ -18,6 +18,7 @@ from datetime import datetime, timedelta, timezone
 
 import generator as G
 
+EXCHANGES = {"betfair_ex_eu", "betfair_ex_uk", "betfair_ex_au", "matchbook", "smarkets", "betfair_sb_uk"}  # commission (~2-5%) eats the edge
 MIN_EDGE = 0.02   # at least 2% above fair
 MAX_ODDS = 3.0    # the back-test only made money below 3.0
 MAX_PICKS = 3     # one per match, best first
@@ -68,7 +69,7 @@ def value_bets(games, now):
                     fair = o["price"] * inv
                     best, book = 0, None
                     for b in g["bookmakers"]:
-                        if b["key"] == "pinnacle":
+                        if b["key"] == "pinnacle" or b["key"] in EXCHANGES:
                             continue
                         for m in b["markets"]:
                             if m["key"] != mk["key"]:
