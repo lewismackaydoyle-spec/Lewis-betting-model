@@ -1,6 +1,6 @@
 # Tracking report
 
-Updated Fri 18 Dec 2026 23:50 NZ time
+Updated Sat 19 Dec 2026 13:13 NZ time
 
 ## 1. Does the generator pick what betr picks?
 
@@ -24,16 +24,16 @@ Price edge = price taken ÷ fair odds just before kickoff − 1. Positive on ave
 
 | Source | Picks with a pre-kickoff price | Average price edge | Beat fair price | Fair odds shortened after posting |
 |---|---|---|---|---|
-| betr | 3 | -3.9% | 0 of 3 | 2 of 3 |
-| generator | 2 | -8.0% | 0 of 2 | 0 of 2 |
-| value | 3 | +14.4% | 3 of 3 | 3 of 3 |
+| betr | 4 | -4.9% | 0 of 4 | 2 of 4 |
+| generator | 3 | -6.8% | 0 of 3 | 1 of 3 |
+| value | 4 | +10.4% | 3 of 4 | 3 of 4 |
 
 ## 3. Results
 
 | Source | Settled | Won | Profit (units) | Return per unit staked |
 |---|---|---|---|---|
-| betr | 7 | 4 | -1.21 | -16.1% |
-| generator | 1 | 0 | -1.00 | -100.0% |
-| value | 2 | 1 | +0.43 | +21.5% |
+| betr | 8 | 5 | -0.66 | -7.8% |
+| generator | 3 | 1 | -1.47 | -49.0% |
+| value | 5 | 3 | +2.52 | +50.4% |
 
-Pending (not settled): 7
+Pending (not settled): 1
