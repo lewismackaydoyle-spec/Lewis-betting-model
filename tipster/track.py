@@ -95,7 +95,8 @@ def add_betr(a):
 
 def close(_):
     rows, t = load(), now()
-    due = [r for r in rows if not r["result"] and timedelta(0) < ts(r["kickoff_utc"]) - t <= CLOSE_WINDOW]
+    due = [r for r in rows if not r["result"] and not r["event_id"].startswith("manual-")
+           and timedelta(0) < ts(r["kickoff_utc"]) - t <= CLOSE_WINDOW]
     if not due:
         print("No picks kicking off within 4 hours.")
         return
@@ -116,7 +117,8 @@ def close(_):
 
 def settle(_):
     rows, t = load(), now()
-    due = [r for r in rows if not r["result"] and t - ts(r["kickoff_utc"]) > timedelta(hours=2, minutes=30)]
+    due = [r for r in rows if not r["result"] and not r["event_id"].startswith("manual-")  # not in the feed: settle by hand
+           and t - ts(r["kickoff_utc"]) > timedelta(hours=2, minutes=30)]
     if not due:
         print("Nothing to settle.")
         return
