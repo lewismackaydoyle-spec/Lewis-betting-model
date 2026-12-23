@@ -293,26 +293,26 @@ def slate_end(now):
 def main():
     now = datetime.now(timezone.utc)
     end = slate_end(now)
-    if "--cheap" in sys.argv:
-        comps = CHEAP
-    else:  # every active competition we know that has a game in the slate (the events list is free)
-        active = {x["key"] for x in get("/sports")[0]}
-        comps = []
-        for comp in COMPETITIONS:
-            if comp not in active:
-                continue
-            try:
-                evs, _ = get(f"/sports/{comp}/events")
-            except Exception:
-                continue
-            if any(now + timedelta(hours=1) <= kickoff(e) <= end for e in evs):
-                comps.append(comp)
-        if not comps:  # nothing before noon tomorrow (e.g. a winter break): no pick, no credits spent
-            print("No games in the slate (until noon NZ tomorrow): no pick tonight.")
-            cache = os.path.join(HERE, "..", "data", "odds_latest.json")  # empty, so value.py buys nothing either
-            os.makedirs(os.path.dirname(cache), exist_ok=True)
-            json.dump({"fetched_utc": now.isoformat(), "games": []}, open(cache, "w"))
-            return
+    # every active competition (or just the main leagues with --cheap) that has a game in the slate;
+    # the sports and events lists are free, so only competitions with games cost credits
+    pool_comps = CHEAP if "--cheap" in sys.argv else COMPETITIONS
+    active = {x["key"] for x in get("/sports")[0]}
+    comps = []
+    for comp in pool_comps:
+        if comp not in active:
+            continue
+        try:
+            evs, _ = get(f"/sports/{comp}/events")
+        except Exception:
+            continue
+        if any(now + timedelta(hours=1) <= kickoff(e) <= end for e in evs):
+            comps.append(comp)
+    if not comps:  # nothing before noon tomorrow (e.g. a winter break): no pick, no credits spent
+        print("No games in the slate (until noon NZ tomorrow): no pick tonight.")
+        cache = os.path.join(HERE, "..", "data", "odds_latest.json")  # empty, so value.py buys nothing either
+        os.makedirs(os.path.dirname(cache), exist_ok=True)
+        json.dump({"fetched_utc": now.isoformat(), "games": []}, open(cache, "w"))
+        return
     print(f"Competitions with games in the slate: {', '.join(c.replace('soccer_', '') for c in comps)}")
     games, left = [], None
     for comp in comps:
