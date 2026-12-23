@@ -307,8 +307,12 @@ def main():
                 continue
             if any(now + timedelta(hours=1) <= kickoff(e) <= end for e in evs):
                 comps.append(comp)
-        if not comps:  # nothing in the slate: look at the main leagues' next games instead
-            comps = CHEAP
+        if not comps:  # nothing before noon tomorrow (e.g. a winter break): no pick, no credits spent
+            print("No games in the slate (until noon NZ tomorrow): no pick tonight.")
+            cache = os.path.join(HERE, "..", "data", "odds_latest.json")  # empty, so value.py buys nothing either
+            os.makedirs(os.path.dirname(cache), exist_ok=True)
+            json.dump({"fetched_utc": now.isoformat(), "games": []}, open(cache, "w"))
+            return
     print(f"Competitions with games in the slate: {', '.join(c.replace('soccer_', '') for c in comps)}")
     games, left = [], None
     for comp in comps:
@@ -330,7 +334,10 @@ def main():
     # next slate only: games from 1h from now until noon NZ time the next morning
     # (betr posts in the NZ evening and picks from the overnight/morning games)
     window = [g for g in games if now + timedelta(hours=1) <= kickoff(g) <= slate_end(now)]
-    pool = window or sorted(games, key=lambda g: g["commence_time"])[:15]
+    if not window:  # only the --cheap path gets here with nothing in the slate
+        print("No games in the slate (until noon NZ tomorrow): no pick tonight.")
+        return
+    pool = window
 
     scored = []
     for g in pool:
