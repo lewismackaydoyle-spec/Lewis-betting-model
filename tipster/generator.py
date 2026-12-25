@@ -44,7 +44,7 @@ COMPETITIONS = {
     "soccer_spl": 0.5, "soccer_australia_aleague": 0.5,
 }
 CHEAP = ["soccer_uefa_champs_league", "soccer_spain_la_liga", "soccer_germany_bundesliga",
-         "soccer_italy_serie_a", "soccer_france_ligue_one"]
+         "soccer_italy_serie_a", "soccer_france_ligue_one", "soccer_epl"]
 
 # teams betr keeps coming back to (name fragments, accents ignored; matched on whole team name)
 BIG_CLUBS = {"Barcelona": 3, "Real Madrid": 3, "Paris Saint Germain": 2, "Bayern": 2,
